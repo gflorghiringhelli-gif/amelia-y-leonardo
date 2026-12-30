@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amelia & Leonardo · Nuestra Boda</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@400;500;600;700&family=Pinyon+Script&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="scrollProgress" class="scroll-progress" aria-hidden="true"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite">¡Listo!</div>
+
+  <!-- SOBRE INICIAL -->
+  <div id="contenedor-principal" onclick="activarInvitacion()" role="button" tabindex="0" aria-label="Abrir invitación">
+    <img src="img/sobre.png" alt="Sobre de boda Amelia y Leonardo" id="imgSobreEstetica" />
+    <video id="videoSobre" playsinline muted preload="auto">
+      <source src="img/1.mp4" type="video/mp4" />
+    </video>
+    <div id="capa-boton">
+      <div class="boton-elegante-inicio" id="btn-toca-abrir">
+        <i class="fa-solid fa-envelope-open-text"></i> Tocar para abrir
+      </div>
+    </div>
+  </div>
+
+  <!-- INVITACIÓN PRINCIPAL -->
+  <main id="seccion-final" class="oculto">
+    <div class="fondo-fijo" aria-hidden="true"></div>
+    <div class="velo-jardin" aria-hidden="true"></div>
+    <div id="capaParticulas" class="capa-particulas" aria-hidden="true"></div>
+
+    <div class="invitacion-wrap">
+
+      <!-- PORTADA ARCO DORADO (SIN SELLO) -->
+      <header class="portada-arco anim-item">
+        <div class="arco-frame">
+          <img src="img/foto%201.png" alt="Amelia y Leonardo" />
+          <div class="arco-scrim"></div>
+          <div class="arco-texto">
+            <h1 class="arco-nombres">Amelia & Leonardo</h1>
+            <div class="arco-rule"></div>
+            <p class="arco-sub">NUESTRA BODA</p>
+          </div>
+        </div>
+      </header>
+
+      <!-- VIDEO MENSAJE (INTACTO) -->
+      <section class="card-video anim-item">
+        <video id="videoMensaje" src="img/mensaje.mp4" playsinline muted preload="metadata"></video>
+      </section>
+
+      <!-- SAVE THE DATE: 3 CÍRCULOS + CONTADOR REVELABLE -->
+      <section class="card-editorial anim-item">
+        <h2 class="titulo-std">SAVE THE DATE</h2>
+        <p class="sub-std" id="stdSub">Tocá cada círculo para descubrir la fecha</p>
+
+        <div class="std-circles">
+          <div class="std-circle">
+            <div class="std-revelado"><strong>06</strong><small>DÍA</small></div>
+            <canvas class="std-canvas" data-std-scratch width="104" height="104" data-label-top="TOCAR" data-label-sub="DÍA"></canvas>
+          </div>
+          <div class="std-circle">
+            <div class="std-revelado"><strong>FEB</strong><small>MES</small></div>
+            <canvas class="std-canvas" data-std-scratch width="104" height="104" data-label-top="TOCAR" data-label-sub="MES"></canvas>
+          </div>
+          <div class="std-circle">
+            <div class="std-revelado"><strong>2027</strong><small>AÑO</small></div>
+            <canvas class="std-canvas" data-std-scratch width="104" height="104" data-label-top="TOCAR" data-label-sub="AÑO"></canvas>
+          </div>
+        </div>
+
+        <div id="stdRevealBox" class="std-reveal-box">
+          <div class="countdown-row" aria-label="Cuenta regresiva">
+            <div class="cd-pill"><strong id="cdDias">00</strong><small>DÍAS</small></div>
+            <div class="cd-pill"><strong id="cdHoras">00</strong><small>HS</small></div>
+            <div class="cd-pill"><strong id="cdMin">00</strong><small>MIN</small></div>
+            <div class="cd-pill"><strong id="cdSeg">00</strong><small>SEG</small></div>
+          </div>
+
+          <p class="texto-gcal">Guardar el día en Google Calendar:</p>
+          <a
+            class="btn-gcal"
+            href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Boda+Amelia+%26+Leonardo&dates=20270206T203000Z/20270207T040000Z&details=Ceremonia+y+Recepci%C3%B3n+en+San+Bernardino,+Paraguay"
+            target="_blank"
+            rel="noopener"
+          >
+            <i class="fa-regular fa-calendar-plus"></i> GUARDAR EL DÍA EN GOOGLE CALENDAR
+          </a>
+        </div>
+      </section>
+
+      <div class="separador-botanico" aria-hidden="true"><span></span><i class="fa-solid fa-leaf"></i><span></span></div>
+
+      <!-- NUESTROS MOMENTOS -->
+      <section class="seccion-fluida anim-item">
+        <p class="kicker">ÁLBUM</p>
+        <h2 class="titulo-std">NUESTROS MOMENTOS</h2>
+        <p class="sub-std">Deslizá para ver las fotos</p>
+        <div id="carruselPeek" class="carrusel-peek">
+          <img src="img/foto%202.png" alt="Momento 1" />
+          <img src="img/foto%203.png" alt="Momento 2" />
+          <img src="img/foto%204.png" alt="Momento 3" />
+          <img src="img/foto%205.png" alt="Momento 4" />
+          <img src="img/foto%206.png" alt="Momento 5" />
+        </div>
+        <p class="desliza-hint">← DESLIZÁ →</p>
+      </section>
+
+      <!-- UBICACIONES EN SAN BERNARDINO -->
+      <section class="seccion-fluida anim-item">
+        <h2 class="titulo-std">UBICACIONES</h2>
+        <p class="sub-std">Dónde celebramos</p>
+
+        <article class="ubicacion-punteada">
+          <div class="ubicacion-icono"><img src="img/icono%201.png" alt="Ceremonia" /></div>
+          <h3>CEREMONIA RELIGIOSA</h3>
+          <p class="ubicacion-hora">17:30 HS</p>
+          <p class="ubicacion-dir">Parroquia Nuestra Señora de la Asunción<br />San Bernardino, Paraguay</p>
+          <div class="ubicacion-btns">
+            <a class="btn-mapa-outline" href="https://maps.google.com/?q=Parroquia+Nuestra+Se%C3%B1ora+de+la+Asunci%C3%B3n+San+Bernardino+Paraguay" target="_blank" rel="noopener">
+              <i class="fa-solid fa-location-dot"></i> GOOGLE MAPS
+            </a>
+            <a class="btn-waze" href="https://waze.com/ul?q=Parroquia+Nuestra+Se%C3%B1ora+de+la+Asunci%C3%B3n+San+Bernardino+Paraguay" target="_blank" rel="noopener">
+              <i class="fa-brands fa-waze"></i> WAZE
+            </a>
+          </div>
+        </article>
+
+        <article class="ubicacion-punteada">
+          <div class="ubicacion-icono"><img src="img/icono%203.png" alt="Recepción" /></div>
+          <h3>RECEPCIÓN & FIESTA</h3>
+          <p class="ubicacion-hora">20:00 HS</p>
+          <p class="ubicacion-dir">Quinta Los Olivos<br />San Bernardino, Paraguay</p>
+          <div class="ubicacion-btns">
+            <a class="btn-mapa-outline" href="https://maps.google.com/?q=San+Bernardino+Cordillera+Paraguay" target="_blank" rel="noopener">
+              <i class="fa-solid fa-location-dot"></i> GOOGLE MAPS
+            </a>
+            <a class="btn-waze" href="https://waze.com/ul?q=San+Bernardino+Paraguay" target="_blank" rel="noopener">
+              <i class="fa-brands fa-waze"></i> WAZE
+            </a>
+          </div>
+        </article>
+      </section>
+
+      <!-- ITINERARIO -->
+      <section class="card-editorial anim-item">
+        <p class="kicker">CRONOGRAMA</p>
+        <h2 class="titulo-std">ITINERARIO</h2>
+        <ul class="itinerario-lista">
+          <li><img src="img/icono%201.png" alt="" /><div><strong>17:30 · Ceremonia</strong><span>Parroquia Nuestra Señora de la Asunción</span></div></li>
+          <li><img src="img/icono%202.png" alt="" /><div><strong>19:00 · Anillos y fotos</strong><span>Atrio frente al lago</span></div></li>
+          <li><img src="img/icono%203.png" alt="" /><div><strong>20:00 · Recepción</strong><span>Quinta Los Olivos, San Bernardino</span></div></li>
+          <li><img src="img/icono%204.png" alt="" /><div><strong>21:30 · Cena al aire libre</strong><span>Jardín principal</span></div></li>
+          <li><img src="img/icono%205.png" alt="" /><div><strong>23:30 · Baile y fiesta</strong><span>Pista iluminada</span></div></li>
+        </ul>
+      </section>
+
+      <!-- DRESS CODE -->
+      <section class="card-editorial anim-item">
+        <p class="kicker">ESTILO</p>
+        <h2 class="titulo-std">DRESS CODE</h2>
+        <p class="sub-std">Elegante de jardín · Evitar blanco total</p>
+        <p class="tip-paleta-label">Tocá un color para ver inspiración:</p>
+        <div class="paleta-interactiva">
+          <button type="button" class="swatch-btn active" style="background:#C5C69A" data-nombre="Soft Pistachio" data-tip="Ideal en lino, satén mate o gasa fluida para la tarde." aria-label="Soft Pistachio"></button>
+          <button type="button" class="swatch-btn" style="background:#777D43" data-nombre="Olive Grove" data-tip="Elegante en trajes de lino o vestidos largos vaporosos." aria-label="Olive Grove"></button>
+          <button type="button" class="swatch-btn" style="background:#E8A184" data-nombre="Peach Sorbet" data-tip="Cálido y luminoso para el atardecer en San Bernardino." aria-label="Peach Sorbet"></button>
+          <button type="button" class="swatch-btn" style="background:#E8C568" data-nombre="Buttercup Yellow" data-tip="Acentos alegres y frescos en vestidos o corbatas." aria-label="Buttercup Yellow"></button>
+          <button type="button" class="swatch-btn" style="background:#B87B39" data-nombre="Honey Amber" data-tip="Perfecto para accesorios dorados, sandalias y detalles." aria-label="Honey Amber"></button>
+        </div>
+        <div id="swatchInfo" class="swatch-info">
+          <strong>Soft Pistachio</strong>
+          <span>Ideal en lino, satén mate o gasa fluida para la tarde.</span>
+        </div>
+      </section>
+
+      <!-- MURO DE DESEOS -->
+      <section class="card-editorial anim-item">
+        <p class="kicker">LIBRO DE FIRMAS</p>
+        <h2 class="titulo-std">MURO DE DESEOS</h2>
+        <p class="sub-std">Dejales unas palabras a Amelia & Leonardo</p>
+
+        <form id="formDeseo" class="form-editorial">
+          <input type="text" id="deseoAutor" placeholder="Tu nombre" required />
+          <textarea id="deseoTexto" rows="3" placeholder="Escribí tu deseo o bendición..." required></textarea>
+          <button type="submit" class="btn-gcal"><i class="fa-regular fa-heart"></i> PUBLICAR DESEO</button>
+        </form>
+        <div id="listaDeseos" class="lista-editorial"></div>
+      </section>
+
+      <!-- SUGERENCIA DE REGALO -->
+      <section class="card-editorial anim-item">
+        <p class="kicker">LUNA DE MIEL</p>
+        <h2 class="titulo-std">SUGERENCIA DE REGALO</h2>
+        <p class="bendicion-cierre">
+          Tu presencia es nuestro mayor regalo. Si querés hacernos un aporte para nuestra luna de miel:
+        </p>
+        <div class="alias-fila">
+          <span>Alias: <strong>AMELIA.LEONARDO.2027</strong></span>
+          <button type="button" onclick="copiarAlias('AMELIA.LEONARDO.2027')">COPIAR</button>
+        </div>
+      </section>
+
+      <!-- CONFIRMACIÓN DE ASISTENCIA -->
+      <section class="card-editorial anim-item">
+        <p class="kicker">RSVP</p>
+        <h2 class="titulo-std">CONFIRMACIÓN DE ASISTENCIA</h2>
+        <p class="sub-std">Por favor confirmá antes del 20 de enero de 2027</p>
+
+        <form id="formRsvp" class="form-editorial">
+          <input type="text" id="rsvpNombre" placeholder="Nombre y apellido" required />
+          <select id="rsvpAsiste" required>
+            <option value="Sí, ¡ahí estaré!">Sí, ¡ahí estaré!</option>
+            <option value="No podré asistir">No podré asistir</option>
+          </select>
+          <input type="number" id="rsvpInvitados" min="1" max="10" value="1" placeholder="Cantidad de personas" required />
+          <textarea id="rsvpNota" rows="2" placeholder="¿Alguna restricción alimentaria o comentario?"></textarea>
+          <button type="submit" class="btn-gcal">
+            <i class="fa-brands fa-whatsapp"></i> CONFIRMAR ASISTENCIA
+          </button>
+        </form>
+      </section>
+
+      <!-- CIERRE EDITORIAL (SIN SELLO) -->
+      <footer class="footer-editorial anim-item">
+        <div class="footer-glass">
+          <p class="footer-despedida">
+            Gracias por acompañarnos a escribir este capítulo. Nos vemos bajo las estrellas del lago.
+          </p>
+          <p class="footer-nombres">Amelia & Leonardo</p>
+          <div class="footer-badge">
+            <span>GHISA DIGITAL</span>
+            <span class="dot">·</span>
+            <strong>TEL: 0981 228 720</strong>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </main>
+
+  <audio id="musicaInvitacion" preload="auto" loop playsinline>
+    <source src="assets/musica.mp3" type="audio/mpeg" />
+  </audio>
+  <button id="music-toggle" class="music-fab" type="button" onclick="toggleMusic()" aria-label="Música">
+    <i class="fa-solid fa-music"></i>
+  </button>
+
+  <script src="script.js"></script>
+</body>
+</html>
